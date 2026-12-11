@@ -219,6 +219,17 @@ Uploads (product images, KYC documents, payment proofs) must live **outside** th
 | Website loads but every product list is empty | The website can't reach the API | Check the website's `API_URL`, and that `api-test…/health` answers |
 | 502 / 503 | The app crashed, or the plan's process limit was hit | Runtime log; resource usage page; stop the apps if the live site is affected |
 | API answers on `/health` but webhooks return 401 | Wrong `RAZORPAY_WEBHOOK_SECRET` or `SHIPPING_WEBHOOK_TOKEN` | Copy the values again |
+| Admin sign-in: "Invalid email or password", "Too many failed attempts" or "Account temporarily locked" | The admin was never created (no `db:seed`), the email differs from `SEED_ADMIN_EMAIL`, or the password is wrong | Use **Admin access recovery** below |
+
+### Admin access recovery
+
+Passwords are stored one-way, so a lost one can't be read back; set a new one instead. On the **API app**:
+
+1. Add two environment variables: `ADMIN_ACCESS_EMAIL` (the admin's email) and `ADMIN_ACCESS_PASSWORD` (the new password, 8+ characters).
+2. For **one** deploy, add ` && npm run admin:access -w apps/api` to the end of the current build command (for example `npm run build:api:hostinger && npm run admin:access -w apps/api`) and redeploy. The build log shows `admin-access: created super admin …` or `admin-access: password reset and account unlocked for …`.
+3. Sign in, then **delete both variables** and remove ` && npm run admin:access -w apps/api` from the build command again.
+
+The script creates the admin as a super admin if that email has no account; otherwise it sets the new password, re-activates the account and clears its lock. It does nothing when either variable is missing, and never prints the password.
 
 **If you ask Claude for help, send:**
 - the address;

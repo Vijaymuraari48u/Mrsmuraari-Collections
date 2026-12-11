@@ -15,6 +15,7 @@
     "legacy:import": "node dist/scripts/legacy-import.js",
     "search:reindex": "node dist/scripts/reindex-search.js",
     "db:seed": "node dist/scripts/seed.js",
+    "admin:access": "node dist/scripts/admin-access.js",
     "check:providers": "node dist/scripts/check-providers.js"
   },
   "dependencies": {
