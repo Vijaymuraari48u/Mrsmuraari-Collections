@@ -126,7 +126,7 @@ Start from the two `.env.staging.example` templates. **Only names are listed her
 | Razorpay | `RAZORPAY_KEY_ID` (`rzp_test_…`), `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET` |
 | Email | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, `ADMIN_NOTIFY_EMAIL` |
 | Google | `GOOGLE_CLIENT_ID` |
-| Shipping | `SHIPROCKET_EMAIL`, `SHIPROCKET_PASSWORD`, `SHIPROCKET_PICKUP_LOCATION=Home-1`, `SHIPROCKET_PICKUP_PINCODE`, `SHIPPING_WEBHOOK_TOKEN`, `SHIPPING_LIVE_BOOKINGS=false`; iThink (optional): `ITHINK_ACCESS_TOKEN`, `ITHINK_SECRET_KEY`, `ITHINK_PICKUP_ADDRESS_ID` |
+| Shipping | `SHIPROCKET_EMAIL`, `SHIPROCKET_PASSWORD`, `SHIPROCKET_PICKUP_LOCATION=Home-1`, `SHIPROCKET_PICKUP_PINCODE`, `SHIPPING_WEBHOOK_TOKEN`, `SHIPPING_LIVE_BOOKINGS=false`; iThink (optional, new staging credentials only): `ITHINK_ACCESS_TOKEN`, `ITHINK_SECRET_KEY`, `ITHINK_PICKUP_ADDRESS_ID`, `ITHINK_RETURN_ADDRESS_ID` |
 | Old images | `LEGACY_UPLOADS_BASE_URL` |
 | First admin (seed only) | `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`; remove both after the first run |
 | Optional | `REDIS_URL`, `OPENSEARCH_URL`, `OPENAI_API_KEY`, `SHESCALE_API_BASE_URL`, `SHESCALE_API_KEY`, `SHESCALE_WEBHOOK_SECRET`, `CORS_ORIGINS` |
@@ -147,7 +147,7 @@ Start from the two `.env.staging.example` templates. **Only names are listed her
 
 ### Fresh staging database (do this first)
 1. In hPanel (or on the VPS), create an **empty** database, for example `mrsmuraari_market_staging`, with its **own** user. Don't reuse `u694130891_mrsmuraariphp` or `u694130891_affiliate`.
-2. From `marketplace/apps/api` on the server: `npx prisma migrate deploy`. This applies the 2 migrations in order and creates 76 tables plus Prisma's `_prisma_migrations` history table. It only adds tables, and refuses to run if the history doesn't match.
+2. From `marketplace/apps/api` on the server: `npx prisma migrate deploy`. This applies the 3 migrations in order and creates 76 tables plus Prisma's `_prisma_migrations` history table. It only adds tables, and refuses to run if the history doesn't match.
 3. `npx prisma migrate status` should report "Database schema is up to date".
 4. Seed the base data: `npm run build -w apps/api`, then `SEED_ADMIN_EMAIL=… SEED_ADMIN_PASSWORD=… npm run db:seed -w apps/api`. This creates the default store, 8 staff roles, affiliate packages, shipping providers, the SheScale supplier entry and the first super admin. It is safe to run again; it never overwrites rows.
 5. Add categories in Admin → Categories, or bring them in with the old-data import below.
@@ -160,7 +160,8 @@ This is a separate step from the fresh setup, and it never runs automatically.
 4. Run it for real only into a staging database you can recreate. It keeps the old product and order IDs.
 
 ### Undoing database changes
-- **Product import tables only:** run `apps/api/prisma/rollbacks/20261210120000_product_import.down.sql`, then delete that row from `_prisma_migrations`.
+- **Return pickup columns only:** run `apps/api/prisma/rollbacks/20261211090000_return_pickup.down.sql`, then delete that row from `_prisma_migrations`.
+- **Product import tables only:** run `apps/api/prisma/rollbacks/20261210120000_product_import.down.sql`, then delete that row from `_prisma_migrations`. Undo newer migrations first.
 - **The whole staging database:** drop it and repeat the fresh setup. Staging holds only test data, so this is safe, but it still needs your approval.
 
 ---

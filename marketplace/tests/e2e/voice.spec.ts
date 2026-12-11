@@ -29,6 +29,11 @@ test('voice alerts: turn on, expire stale ones, speak a new announcement once ac
   const token = await adminToken();
   const { settings } = await api<{ settings: { enabled: boolean; engine: string; quietStart: string; quietEnd: string } }>('admin/voice-announcements', { token });
   test.skip(!settings.enabled || settings.engine !== 'browser' || !!(settings.quietStart && settings.quietEnd), 'voice centre must be on, browser speech, no quiet hours');
+  // An earlier interrupted run can leave its test announcement queued (same fixed text). Claim those first, so
+  // this run counts only its own announcement.
+  const leftovers = (await api<{ items: Array<{ id: number; status: string; messageText: string }> }>('admin/voice-announcements', { token })).items
+    .filter((a) => a.status === 'queued' && a.messageText === 'This is a test announcement from MrsMuraari voice centre.');
+  for (const a of leftovers) await api(`admin/voice-announcements/mark-played/${a.id}`, { method: 'POST', token });
 
   const ctx = await browser.newContext();
   await ctx.addInitScript(RECORDER);
