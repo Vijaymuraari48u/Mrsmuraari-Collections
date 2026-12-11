@@ -3,6 +3,7 @@
 /*
 !/.gitignore
 !/marketplace/
+!/.github/
 
 .env
 .env.*
