@@ -1,5 +1,7 @@
 # Staging deployment checklist (Hostinger)
 
+> **Using the Hostinger Business plan (Node.js apps from GitHub)?** Follow `DEPLOYMENT-HOSTINGER-BUSINESS.md` instead. This guide is for a VPS.
+
 This sets the new platform up on a **separate test address**, `test.mrsmuraari.com`. The live PHP site at mrsmuraari.com stays exactly as it is: same files, same database, same DNS records. Nothing here has been run yet, and every step needs your go-ahead.
 
 ---
