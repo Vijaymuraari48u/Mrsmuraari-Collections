@@ -1,0 +1,5 @@
+{
+  "//": "Used only by Jest to convert ES-module-only packages (the HTML parser used by sanitize-html) to CommonJS.",
+  "extends": "./tsconfig.spec.json",
+  "compilerOptions": { "allowJs": true, "module": "commonjs", "isolatedModules": true }
+}

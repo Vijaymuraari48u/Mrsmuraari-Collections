@@ -1,0 +1,17 @@
+# This repository holds only the new platform (marketplace/).
+# Everything else in this folder is the old PHP website, its backups and private files: never upload them.
+/*
+!/.gitignore
+!/marketplace/
+
+.env
+.env.*
+!.env.example
+public_html/.env
+public_html/.env.*
+!public_html/.env.example
+/vendor/
+/writable/session/
+/writable/cache/
+/writable/logs/
+/public_html.zip

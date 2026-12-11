@@ -1,0 +1,22 @@
+node_modules/
+dist/
+.next/
+.next-*/
+coverage/
+.env
+.env.*
+!.env.example
+!.env.staging.example
+!.env.live.example
+storage/
+storage-private/
+*.log
+.cache/
+.devdb/
+/release/
+
+# Playwright output
+tests/e2e/.results/
+tests/e2e/.report/
+tests/e2e/.screens/
+*.tsbuildinfo
